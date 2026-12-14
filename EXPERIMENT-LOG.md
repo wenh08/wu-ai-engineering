@@ -1,6 +1,22 @@
 # Experiment log
 
-Status through December 12, 2026. This log summarizes development checkpoints, test records and historical run evidence.
+Status through December 14, 2026. This log summarizes development checkpoints, test records and historical run evidence.
+
+## First verified Wan 2.2 stock render
+
+The December 14 run used an approved Mira opening frame and seed 42 on one 96 GB RTX PRO 6000 Blackwell Max-Q. Both full FP8 experts stayed resident through the live high-to-low-noise transition, with FP16 CUDA autocast. Admission completed 17 updates before the separate stock render ran all 40 denoising steps.
+
+| Result | Verified outcome |
+| --- | --- |
+| First Mira clip | Stock Wan 2.2 I2V A14B, 40 steps, 142.07 seconds including model loading and encoding |
+| Recovered MP4 | H.264, 512 × 288, 33 frames at 16 fps, 2.0625 seconds |
+| Playback and integrity | SHA-256 matched the generation record. FFmpeg decoded every frame, and QuickTime played through the end. |
+| Second matched clip | The thermal watchdog stopped compute after step 25, following three confirmed readings at or above 87 °C. No second video was written. |
+| Recovery and cleanup | Recovered the playable clip and verified the interrupted archive. The independent cleanup watchdog confirmed removal after explicit authorization. |
+
+The run demonstrated a complete stock generation and recovery path for one of the two planned shots. The matched pair and visual-quality review remain open. The run performed zero optimizer updates.
+
+## Earlier experiments
 
 | Experiment | Observation | Correction or outcome |
 | --- | --- | --- |
@@ -11,6 +27,6 @@ Status through December 12, 2026. This log summarizes development checkpoints, t
 | Paused GPU preflight | A synthetic CUDA Conv3d probe passed under the intended mixed-precision conditions. The session stopped during weight staging. | Recovered setup evidence and confirmed shutdown. Full expert loading remained pending for this probe. |
 | Local recovery and reliability verification | The latest checkpoint recorded 36 passing local tests plus a bounded transfer and decode rehearsal. | Verified that corrupt or mismatched recovery evidence leaves training blocked. Full-model CUDA inference across the corrected switch is the next gate. |
 
-The Mira A14B GPU attempts produced zero optimizer updates, zero adapter checkpoints and zero completed stock MP4s. The training and checkpoint-evaluation path has local fixture coverage. Its real GPU result is still open.
+The earlier Mira A14B attempts produced zero optimizer updates, adapter checkpoints or completed stock MP4s. The training and checkpoint-evaluation path has local fixture coverage. Its real GPU result is still open.
 
 [GPU failure analysis](GPU-ENGINEERING.md) · [Training workflow](MODEL-TRAINING.md) · [Next milestones](ROADMAP.md)

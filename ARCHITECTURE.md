@@ -25,7 +25,7 @@ flowchart LR
 
 - **Data preparation.** Review provenance, rights, framing, motion, and split membership on the Mac. Stage the approved training and validation media. Keep final-test footage with the reviewer.
 - **Worker admission.** Check the pinned runtime, model and tokenizer assets, and GPU capabilities. Verify each staged clip has the expected conditioning caches before entering inference.
-- **Stock baseline.** Require completed and locally verified stock videos before the optimizer can run. The latest real attempt reached the expert switch. Training admission is pending.
+- **Stock baseline.** Require completed and locally verified stock videos before the optimizer can run. One stock clip has completed and passed local recovery checks. Training admission still requires both matched stock renders.
 - **Checkpoint review.** The staged workflow records metrics and compares rendered checkpoints with the stock baseline. It supports a bounded correction when evidence justifies one. The end-to-end path has been simulated locally.
 
 ```mermaid
